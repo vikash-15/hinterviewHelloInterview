@@ -135,6 +135,12 @@ Public web deployment:
 
 The free service uses temporary filesystem storage. SQLite data, including settings and progress, can be lost when the service restarts or redeploys.
 
+GitHub Codespaces:
+
+1. Create a Codespace from this repository and wait for setup to finish.
+2. In the Codespace terminal, run `npm run dev:web`.
+3. Open the **Ports** tab and use the forwarded **Hinterview** port (5173). The private forwarded URL can be opened on your phone while signed in to GitHub.
+
 Desktop:
 
 ```bash

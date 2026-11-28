@@ -1,0 +1,18 @@
+{
+  "name": "Hinterview",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [5173, 8787],
+  "portsAttributes": {
+    "5173": {
+      "label": "Hinterview",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    },
+    "8787": {
+      "label": "Hinterview API",
+      "onAutoForward": "silent",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "npm install"
+}
