@@ -1,5 +1,7 @@
 import cors from "cors";
 import express from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import type { NextFunction, Request, Response } from "express";
 import {
   stageEvaluationHistoryEntrySchema,
@@ -63,6 +65,8 @@ import {
   updateStageDraft
 } from "./db.js";
 import { transcribeAudioBytes } from "./audio.js";
+
+const rendererDistPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../renderer/dist");
 
 export const createApp = () => {
   const app = express();
@@ -473,6 +477,22 @@ export const createApp = () => {
       response.status(400).json({ message });
     }
   });
+
+  if (process.env.NODE_ENV === "production") {
+    app.use(express.static(rendererDistPath));
+    app.use((request, response, next) => {
+      if (request.method !== "GET" || request.path.startsWith("/api/")) {
+        next();
+        return;
+      }
+
+      response.sendFile(path.join(rendererDistPath, "index.html"), (error) => {
+        if (error) {
+          next(error);
+        }
+      });
+    });
+  }
 
   app.use((error: unknown, _request: Request, response: Response, _next: NextFunction) => {
     const message = error instanceof Error ? error.message : "Unexpected server error";

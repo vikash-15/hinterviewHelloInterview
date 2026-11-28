@@ -128,6 +128,13 @@ Web:
 npm run dev:web
 ```
 
+Public web deployment:
+
+1. In Render, choose **New → Blueprint** and connect this repository.
+2. Deploy the `render.yaml` blueprint. Render will provide a public URL when the service is ready.
+
+The free service uses temporary filesystem storage. SQLite data, including settings and progress, can be lost when the service restarts or redeploys.
+
 Desktop:
 
 ```bash

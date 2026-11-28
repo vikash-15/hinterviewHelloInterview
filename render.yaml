@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: hinterview
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev --include=optional && npm run build -w @hinterview/shared && npm run build -w @hinterview/server && npm run build -w @hinterview/renderer
+    startCommand: node apps/server/dist/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
